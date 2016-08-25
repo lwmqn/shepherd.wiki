@@ -1,5 +1,3 @@
-## Messaging Examples
-
 ### Register
 
 * Client pub a register request
