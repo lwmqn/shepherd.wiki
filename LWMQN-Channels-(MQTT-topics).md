@@ -35,6 +35,8 @@
 | response      | `{ transId, cmdId, status, data }`                 | -                                                           |
 | notify        | `{ transId, oid, iid, rid, data }`                 | `{ transId, status }`                                       |
 
+<br />
+
 ### Data Type Summary
 
 | Property      | Data Type           | Description                                                                                                                                                                  |
@@ -54,31 +56,158 @@
 | `rid`         | Number \| String    | Resource Id, a numeric id is preferable for IPSO-deifned Resource, e.g., `5700` for a sensor value. A string is also accepted if the Resource is not an IPSO-defined one     |
 | `data`        | Depends             | Payload per request                                                                                                                                                          |
 
+<br />
 
-* Client Pub / Server Sub
-    * request/response working together for: read, discover, write, write attributes, execute, observe, and ping
+## Message Examples
 
-    | Channel     | Topic (String)           | Message (JSON)                                     |
-    |-------------|--------------------------|----------------------------------------------------|
-    | register    | `register/${clientId}`   | `{ transId, lifetime, ip, mac, version, objList }` |
-    | deregister  | `deregister/${clientId}` | `{ transId }`                                      |
-    | update      | `update/${clientId}`     | `{ lifetime, ip, version, objList }`               |
-    | shcedule    | `shcedule/${clientId}`   | `{ sleep, duration }`                              |
-    | ping        | `ping/${clientId}`       | `{ transId }`                                      |
-    | announce    | -                        | -                                                  |
-    | request     | -                        | -                                                  |
-    | response    | `response/${clientId}`   | `{ transId, cmdId, status, data }`                 |
-    | notify      | `notify/${clientId}`     | `{ oid, iid, rid, data }`                          |
+* register
+    - Client Pub
+    ```js
+    {
+        transId: 12,
+        lifetime: 86400,
+        ip: '192.168.1.18',
+        mac: 'd8:fe:e3:e5:9f:3b',
+        version: '0.0.1',
+        objList: {
+            '3301': [ 0 ],
+            '3302': [ 6 ],
+            '3303': [ 0, 1, 18 ]
+        }
+    }
+    ````
+    - Server Pub
+    ```js
+    {
+        transId: 12,
+        status: 201     // Created
+    }
+    ```
 
+* deregister
+    - Client Pub
+    ```js
+    {
+        transId: 231
+    }
+    ````
+    - Server Pub
+    ```js
+    {
+        transId: 231,
+        status: 202     // Deleted
+    }
+    ```
 
+* update
+    - Client Pub
+    ```js
+    {
+        transId: 176,
+        lifetime: 86400,            // optional
+        ip: '192.168.1.18',         // optional
+        version: '0.0.1',           // optional
+        objList: {                  // optional
+            '3301': [ 0 ],
+            '3302': [ 6 ],
+            '3303': [ 0, 1, 18 ]
+        }
+    }
+    ````
+    - Server Pub
+    ```js
+    {
+        transId: 176,
+        status: 204     // Changed
+    }
+    ```
 
-```js
-{
-    transId: number,
-    lifetime: number,
-    ip: string,
-    mac: stirng,
-    version: string,
-    objList: { 3301: [ 0 ], 3302: [ 6 ], 3303: [ 0, 18 ] }
-}
-```
+* shcedule
+    - Client Pub
+    ```js
+    // (1) Checkin
+    {
+        transId: 88,
+        sleep: false
+    }
+
+    // (2) Checkout
+    {
+        transId: 88,
+        sleep: true
+    }
+
+    // (3) Checkout with a duration
+    {
+        transId: 88,
+        sleep: true,
+        duration: 600   // will wake up after 600 seconds
+    }
+    ````
+    - Server Pub
+    ```js
+    // Response for case (1), (2), and (3)
+    {
+        transId: 88,
+        status: 200     // OK
+    }
+    ```
+
+* ping
+    - Client Pub
+    ```js
+    {
+        transId: 241
+    }
+    ````
+    - Server Pub
+    ```js
+    {
+        transId: 241,
+        status: 200     // OK
+    }
+    ```
+
+* announce
+    - Client Pub: **none**
+    - Server Pub: Any thing can be serialized
+
+* request/response
+    - **Server Pub** via **request** channel
+    ```js
+    {
+        transId: 26,
+        cmdId: 
+        oid:
+        iid:
+        rid:
+        data: 
+    }
+    ````
+    - **Client Pub** via **response** channel
+    ```js
+    {
+        transId: 26,
+        cmdId: 
+        status: 
+        data: 
+    }
+
+* notify
+    - Client Pub
+    ```js
+    {
+        transId: 36,
+        oid: x,
+        iid: x,
+        rid: x,
+        data: x
+    }
+    ````
+    - Server Pub
+    ```js
+    {
+        transId: 36,
+        status: 204     // Changed
+    }
+    ```
