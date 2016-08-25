@@ -1,5 +1,3 @@
-# LWMQN Channels
-  
 * LWMQN is equipped with several channels to implement the LWM2M interfaces based on MQTT pub/sub approach.
 * These channels are simply MQTT topics, and such special topics are named as _**channels**_ to distinguish from generic topics.
   
