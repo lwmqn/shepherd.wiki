@@ -11,7 +11,7 @@
 | Discover                        | O      | O                  |
 | Write                           | O      | O                  |
 | Write Attributes                | O      | O                  |
-| Exectue                         | O      | O                  |
+| Execute                         | O      | O                  |
 | Create                          | O      | X (Note[2])        |
 | Delete                          | O      | X (Note[2])        |
 | Ping                            | X      | O                  |
