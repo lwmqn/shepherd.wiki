@@ -3,15 +3,15 @@
 * [[Foo]]
 * [[Bar|FAQ]]
 
-**Strategy Developers**
+**User Docs**
 
-* [[Strategy Contribution Guide]]
-* [[Adapting Strategies for 1.0]]
+* [[Foo]]
+* [[Bar|FAQ]]
 
-**Project Resources**
-* [[Changelog]]
-* [API Docs](http://rubydoc.info/github/intridea/omniauth/master/frames)
+**User Docs**
 
+* [[Foo]]
+* [[Bar|FAQ]]
 **Under the Hood**
 * [[1. LWM2M and LWMQN Interfaces]]
 * [[2. LWMQN Channels: Topics and Messages]]
