@@ -12,6 +12,7 @@
 
 * [[Foo]]
 * [[Bar|FAQ]]
+  
 **Under the Hood**
 * [[1. LWM2M and LWMQN Interfaces]]
 * [[2. LWMQN Channels: Topics and Messages]]
