@@ -11,3 +11,7 @@
 **Project Resources**
 * [[Changelog]]
 * [API Docs](http://rubydoc.info/github/intridea/omniauth/master/frames)
+
+**Under the Hood: Client/Server Model**
+* [[Changelog]]
+* [API Docs](http://rubydoc.info/github/intridea/omniauth/master/frames)
