@@ -12,6 +12,6 @@
 * [[Changelog]]
 * [API Docs](http://rubydoc.info/github/intridea/omniauth/master/frames)
 
-**Under the Hood: Client/Server Model**
-* [[Changelog]]
+**Under the Hood**
+* [[1. LWM2M and LWMQN Interfaces]]
 * [API Docs](http://rubydoc.info/github/intridea/omniauth/master/frames)
