@@ -11,14 +11,17 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 ###Quick Demo:
    - Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
 
+<a name="Features"></a>
+## 2. Features
 
-###Build Your IoT Network without Cloud Service:
-    - LWMQN offers a solution of establishing a _**Local Area Machine Network**_ with MQTT.
-    - Cloud becomes an option. LWMQN Server is your local machine gateway and application runner. But if you like to let your machines go up cloud, why not? It's node.js!
-
-###LWM2M-like Interfaces and Smart Object Model:
-    - Not only has the LWM2M-like interfaces, LWMQN also utilizes the [IPSO Smart Object](http://www.ipso-alliance.org/) as its fundamental of resource organization, this leads to a comprehensive and consistent way in describing real-world gadgets.
-    - Everything has been well-organized to ease the pain for you to create RPC interfaces for your webapps, such as RESTful and websocket-based APIs.
+* Communication based on MQTT protocol.
+* Based on [Mosca](https://github.com/mcollina/mosca/wiki), an MQTT broker on node.js.
+* Build your IoT network with or without cloud services.
+* LWM2M-like interfaces for Client/Server interaction.
+* Hierarchical data model in Smart-Object-style ([IPSO](http://www.ipso-alliance.org/)), which leads to a comprehensive and consistent way in describing real-world gadgets.
+* Easy to query resources on a Client Device with the URI-style path, and everything has been well-organized to ease the pain for you to create RPC interfaces for your webapps, such as RESTful and websocket-based APIs.
+* Embedded persistence ([NeDB](https://github.com/louischatriot/nedb)) and auto-reloading at boot-up for Client Devices.
+* LWMQN Server is your local machine gateway and application runner. But if you like to let your machines go up cloud, why not? It's node.js!
 
 ## LWMQN Server: mqtt-shepherd
 * This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
@@ -49,16 +52,7 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 
 <br />
 
-<a name="Features"></a>
-## 2. Features
 
-* Communication based on MQTT protocol
-* Based on [Mosca](https://github.com/mcollina/mosca/wiki), an MQTT broker on node.js
-* LWM2M-like interfaces for Client/Server interaction
-* Hierarchical data model in Smart-Object-style (IPSO)
-* Easy to query resources on a Client Device with the URI-style path
-* Embedded persistence ([NeDB](https://github.com/louischatriot/nedb)) and auto-reloading at boot-up for Client Devices
-  
 <a name="Installation"></a>
 ## 3. Installation
 
