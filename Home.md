@@ -11,6 +11,7 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 
 <a name="Features"></a>
 <br />
+********************************************
 ## 2. Features
 
 * Communication based on MQTT protocol and [Mosca](https://github.com/mcollina/mosca/wiki) broker.
@@ -32,12 +33,14 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 
 <a name="Installation"></a>
 <br />
+********************************************
 ## 3. Installation
 
 > $ npm install mqtt-shepherd --save
   
 <a name="Basic"></a>
 <br />
+********************************************
 ## 4. Basic Usage
 
 ```js
@@ -62,11 +65,13 @@ qserver.start(function (err) {      // start the sever
   
 <a name="Demo"></a>
 <br />
+********************************************
 ## 5. Quick Demo
 Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
 
 <a name="Major"></a>
 <br />
+********************************************
 ## 6. Major Classes
 
 * This module, **mqtt-shepherd**, is an implementation of LWMQN server and application framework that can run on platforms equipped with node.js.
@@ -84,6 +89,7 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
 
 <a name="MqttShepherd"></a>
 <br />
+********************************************
 ###MqttShepherd Class
 
 * This class brings you a LWMQN Server with network managing facilities, i.e., permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices. This document uses `qserver` to denote the instance of this class.
@@ -91,28 +97,27 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
 
 <a name="MqttNode"></a>
 <br />
+********************************************
 ###MqttNode Class
 
-* This is the class for creating a software endpoint(proxy) at server-side to represent the remote Client Device. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
+* This is the class for creating a software endpoint(proxy) to represent the remote Client Device at server-side. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
 * Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
 
 <a name="APIs"></a>
 <br />
+********************************************
 ## 5. APIs and Events  
-
-
-
 
 <br />
 
 ## MqttShepherd Class
 Exposed by `require('mqtt-shepherd')`  
   
-***********************************************
 
 <a name="API_MqttShepherd"></a>
 <br />
+********************************************
 ### new MqttShepherd([name,] [settings])
 Create a server instance of the `MqttShepherd` class. This document will use `qserver` to denote the server.  
   
@@ -178,10 +183,9 @@ var qserver = new MqttShepherd('my_iot_server', {
 });
 ```
 
-*************************************************
-
 <a name="API_start"></a>
 <br />
+********************************************
 ### .start([callback])
 Start qserver.  
 
@@ -209,10 +213,9 @@ qserver.start().then(function() {
 }).done();
 ```
 
-*************************************************
-
 <a name="API_stop"></a>
 <br />
+********************************************
 ### .stop([callback])
 Stop qserver.  
 
@@ -234,10 +237,9 @@ qserver.stop(function (err) {
 });
 ```
 
-*************************************************
-
 <a name="API_reset"></a>
 <br />
+********************************************
 ### .reset([mode,] [callback])
 Reset qserver. After qserver restarted, a `'ready'` event will be fired. A hard reset (`mode == true`) will clear all joined qnodes in the database.  
 
@@ -270,10 +272,9 @@ qserver.reset(true, function (err) {
 });
 ```
 
-*************************************************
-
 <a name="API_permitJoin"></a>
 <br />
+********************************************
 ### .permitJoin(time)
 Allow or disallow devices to join the network. A 'permitJoining` event will be fired every tick of countdown (per second) when qserver is allowing device to join its network.  
 
@@ -297,10 +298,9 @@ qserver.on('permitJoining', function (joinTimeLeft) {
 qserver.permitJoin(180);    // true
 ```
 
-*************************************************
-
 <a name="API_info"></a>
 <br />
+********************************************
 ### .info()
 Returns qserver information.
 
@@ -343,9 +343,9 @@ qserver.info();
 */
 ```
 
-*************************************************
 <a name="API_list"></a>
 <br />
+********************************************
 ### .list([clientIds])
 List records of the registered qnode(s). This method always returns an array.  
 
@@ -426,9 +426,9 @@ console.log(qserver.list('foo_id'));
 */
 ```
 
-*************************************************
 <a name="API_find"></a>
 <br />
+********************************************
 ### .find(clientId)
 Find a registered qnode on qserver by clientId.  
 
@@ -451,9 +451,9 @@ if (qnode) {
 }
 ```
 
-*************************************************
 <a name="API_findByMac"></a>
 <br />
+********************************************
 ### .findByMac(macAddr)
 Find registered **qnodes** by the specified mac address. This method always returns an array, because there may be many qnodes living in the same machine to share the same mac address.  
 
@@ -476,10 +476,9 @@ if (qnodes.length) {
 }
 ```
 
-*************************************************
-
 <a name="API_remove"></a>
 <br />
+********************************************
 ### .remove(clientId[, callback])
 Deregister and remove a qnode from the network by its clientId.
 
@@ -501,10 +500,9 @@ qserver.remove('foo', function (err, clientId) {
 });
 ```
 
-*************************************************
-
 <a name="API_announce"></a>
 <br />
+********************************************
 ### .announce(msg[, callback])
 The qserver can use this method to announce(/broadcast) any message to all qnodes.  
 
@@ -523,34 +521,31 @@ The qserver can use this method to announce(/broadcast) any message to all qnode
 qserver.announce('Rock on!');
 ```
 
-*************************************************
-
 <a name="EVT_ready"></a>
 <br />
+********************************************
 ### Event: 'ready'  
 **Listener**: `function () { }`  
 Fired when qserver is ready.  
 
-*************************************************
-
 <a name="EVT_error"></a>
 <br />
+********************************************
 ### Event: 'error'  
 **Listener**: `function (err) { }`  
 Fired when there is an error occurs.  
 
-*************************************************
-
 <a name="EVT_permit"></a>
 <br />
+********************************************
 ### Event: 'permitJoining'
 **Listener**: `function (joinTimeLeft) {}`  
 Fired when qserver is allowing for devices to join the network, where `joinTimeLeft` is number of seconds left to allow devices to join the network. This event will be triggered at each tick of countdown (per second).  
 
-*************************************************
 
 <a name="EVT_ind"></a>
 <br />
+********************************************
 ### Event: 'ind'
 **Listener**: `function (msg) { }`  
 Fired when there is an incoming indication message. The `msg` is an object with the properties given in the table:  
@@ -705,10 +700,9 @@ Fired when there is an incoming indication message. The `msg` is an object with 
     }
     ```
 
-*************************************************
-
 <a name="EVT_message"></a>
 <br />
+********************************************
 ### Event: 'message'
 **Listener**: `function(topic, message, packet) {}`  
 Fired when the qserver receives any published packet from any remote qnode.  
@@ -718,15 +712,13 @@ Fired when the qserver receives any published packet from any remote qnode.
 3. `packet` (_Object_): the received packet, as defined in [mqtt-packet](https://github.com/mqttjs/mqtt-packet#publish)  
 
 
-***********************************************
-
 <br />
-
+********************************************
 ## MqttNode Class
 This class is to create proxy instance for each remote Client Device joined the network. An instance of this class is denoted as `qnode` in this document.  
 
-***********************************************
 <a name="API_readReq"></a>
+********************************************
 <br />
 ### qnode.readReq(path, callback)
 Remotely read a target from the qnode. Response will be passed through the second argument of the callback.  
@@ -778,9 +770,9 @@ qnode.readReq('temperature/1/sensorValue').then(function (rsp) {
 }).done();
 ```
 
-***********************************************
 <a name="API_writeReq"></a>
 <br />
+********************************************
 ### qnode.writeReq(path, val[, callback])
 Remotely write a value to the allocated _Resource_ on a qnode. The response will be passed through the second argument of the callback.  
 
@@ -829,9 +821,9 @@ qnode.writeReq('digitalOutput/0/appType', 'lightning').then(function (rsp) {
 }).done();
 ```
 
-***********************************************
 <a name="API_executeReq"></a>
 <br />
+********************************************
 ### qnode.executeReq(path[, args][, callback])
 Invoke an executable _Resource_ on the remote qnode. An executable _Resource_ is like a remote procedure call.  
 
@@ -895,9 +887,9 @@ qnode.executeReq('button/0/blink', [ 'falling', 20 ]).then(function (rsp) {
 }).done();
 ```
 
-***********************************************
 <a name="API_writeAttrsReq"></a>
 <br />
+********************************************
 ### qnode.writeAttrsReq(path, attrs[, callback])
 Configure the report settings of a _Resource_, an _Object Instance_, or an _Object_. This method can also be used to cancel an observation by assigning the `attrs.cancel` to `true`.  
     
@@ -974,9 +966,9 @@ qnode.writeAttrsReq('temperature/0/sensorValue', {
 }).done();
 ```
 
-***********************************************
 <a name="API_discoverReq"></a>
 <br />
+********************************************
 ### qnode.discoverReq(path, callback)
 Discover report settings of a _Resource_ or, an _Object Instance_ ,or an _Object_ on the remote qnode.  
 
@@ -1028,9 +1020,9 @@ qnode.discoverReq('temperature/0/sensorValue').then(function (rsp) {
 }).done();
 ```
 
-***********************************************
 <a name="API_observeReq"></a>
 <br />
+********************************************
 ### qnode.observeReq(path[, opt][, callback])
 Start observing a _Resource_ on the remote qnode. Please listen to event `'ind'` with type of `'devNotify'` to get the reports.  
 
@@ -1080,9 +1072,9 @@ qnode.observeReq('temperature/0/sensorValue').then(function (rsp) {
 }).done();
 ```
 
-***********************************************
 <a name="API_pingReq"></a>
 <br />
+********************************************
 ### qnode.pingReq(callback)
 Ping the remote qnode.  
 
@@ -1120,9 +1112,9 @@ qnode.pingReq().then(function (rsp) {
 }).done();
 ```
 
-*************************************************
 <a name="API_maintain"></a>
 <br />
+********************************************
 ### .maintain([callback])
 Maintain this qnode. This will refresh its record on qserver by rediscovering the remote qnode.  
 
@@ -1149,9 +1141,10 @@ qnode.maintain().then(function (lastTime) {
     console.log(err);
 }).done();
 ```
-***********************************************
+
 <a name="API_dump"></a>
 <br />
+********************************************
 ### qnode.dump()
 Synchronously dump qnode record.  
 
@@ -1243,12 +1236,10 @@ qnode.dump();
 */
 ```
 
-***********************************************
-
-<br />
 
 <a name="Encryption"></a>
 <br />
+********************************************
 ## 6. Message Encryption  
 
 By default, qserver won't encrypt the message. You can override the qserver.encrypt() and qserver.decrypt() methods to implement your own message encryption and decryption. If you did, you should implement the encrypt() and decrypt() methods at your [**remote Client Devices**](https://github.com/lwmqn/mqtt-node) as well.  
@@ -1314,11 +1305,9 @@ qserver.decrypt = function (msg, clientId, cb) {
 };
 ```
 
-***********************************************
-<br />
-
 <a name="Auth"></a>
 <br />
+********************************************
 ## 7. Authentication and Authorization Policies
 
 Override methods within `qserver.authPolicy` to authorize a Client. These methods include `authenticate()`, `authorizePublish()`, and `authorizeSubscribe()`.  
@@ -1412,10 +1401,9 @@ qserver.authPolicy.authorizeSubscribe = function (client, topic, cb) {
 
 Please refer to Mosca Wiki to learn more about [Authentication & Authorization](https://github.com/mcollina/mosca/wiki/Authentication-&-Authorization)  
 
-
-***********************************************
 <a name="StatusCode"></a>
 <br />
+********************************************
 ## 8. Status Code  
 
 | Status Code               | Description                                                                                                                                                                              |
@@ -1428,9 +1416,9 @@ Please refer to Mosca Wiki to learn more about [Authentication & Authorization](
 | 408 (Timeout)             | Request timeout                                                                                                                                                                          |
 | 500 (InternalServerError) | The remote qnode has some trouble                                                                                                                                                        |
 
-********************************************
 <a name="Debug"></a>
 <br />
+********************************************
 ## 9. Debug Messages
 
 Like many node.js modules do, **mqtt-shepherd** utilizes [debug](https://www.npmjs.com/package/debug) module to print out messages that may help in debugging. The namespaces include `mqtt-shepherd`, `mqtt-shepherd:init`, `mqtt-shepherd:request`, and `mqtt-shepherd:msgHdlr`. The `mqtt-shepherd:request` logs requests that qserver sends to qnodes, and `mqtt-shepherd:msgHdlr` logs the requests that comes from qnodes.  
