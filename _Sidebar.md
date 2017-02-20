@@ -10,9 +10,6 @@
 
 **[Major Classes](#Major)**
 
-   * [MqttShepherd](#MqttShepherd)
-   * [MqttNode](#MqttNode)
-
 **[MqttShepherd Class](#MqttShepherdClass)**
 * APIs 
     * [new MqttShepherd()](#API_MqttShepherd)
