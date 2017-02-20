@@ -6,26 +6,22 @@
 2. [Features](#Features)  
 3. [Installation](#Installation)  
 4. [Basic Usage](#Basic)  
+
+**Server Class**
+
 5. [APIs and Events](#APIs)  
+
+**Client Class**
+
+**Advanced Topics**
 6. [Message Encryption](#Encryption)  
 7. [Auth Policies](#Auth)  
+
+**Appendix**
+
 8. [Status Code](#StatusCode)  
 9. [Debug Messages](#Debug)
 
-**User Docs**
-
-* [[Foo]]
-* [[Bar|FAQ]]
-
-**User Docs**
-
-* [[Foo]]
-* [[Bar|FAQ]]
-
-**User Docs**
-
-* [[Foo]]
-* [[Bar|FAQ]]
   
 **Under the Hood**
 * [[1. LWM2M and LWMQN Interfaces]]
