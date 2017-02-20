@@ -9,7 +9,19 @@
 
 **Server Class**
 
-5. [APIs and Events](#APIs)  
+5. [MqttShepherd](#MqttShepherd)
+6. [APIs and Events](#APIs)  
+    * [new MqttShepherd()](#API_MqttShepherd)
+    * [start()](#API_start)
+    * [stop()](#API_stop)
+    * [reset()](#API_reset)
+    * [permitJoin()](#API_permitJoin)
+    * [info()](#API_info)
+    * [list()](#API_list)
+    * [find()](#API_find)
+    * [findByMac()](#API_findByMac)
+    * [remove()](#API_remove)
+    * [announce()](#API_announce)
 
 **Client Class**
 
