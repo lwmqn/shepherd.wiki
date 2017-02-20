@@ -3,8 +3,14 @@
 
 Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an open source project that follows part of [**OMA LWM2M v1.0**](http://technical.openmobilealliance.org/Technical/technical-information/release-program/current-releases/oma-lightweightm2m-v1-0) specification to meet the minimum requirements of machine network management.  
 
-Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
+###Sever-side and Client-side Libraries:
+   - LWMQN project provides you with a server-side **mqtt-shepherd** library and a machine-side [**mqtt-node**](https://github.com/lwmqn/mqtt-node) library to run your machine network with JavaScript and node.js. By these two libraries and node.js, you can have your own authentication, authorization and encryption subsystems to secure your network easily.
+
 ![LWMQN Network](https://raw.githubusercontent.com/lwmqn/documents/master/media/lwmqn_net.png)
+
+###Quick Demo:
+   - Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
+
 
 * **Build Your IoT Network without Cloud Service**
     - LWMQN offers a solution of establishing a _**Local Area Machine Network**_ with MQTT.
@@ -14,8 +20,7 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
     - Not only has the LWM2M-like interfaces, LWMQN also utilizes the [IPSO Smart Object](http://www.ipso-alliance.org/) as its fundamental of resource organization, this leads to a comprehensive and consistent way in describing real-world gadgets.
     - Everything has been well-organized to ease the pain for you to create RPC interfaces for your webapps, such as RESTful and websocket-based APIs.
 
-* **mqtt-shepherd and mqtt-node libraries**
-   - LWMQN project provides you with a server-side **mqtt-shepherd** library and a machine-side [**mqtt-node**](https://github.com/lwmqn/mqtt-node) library to run your machine network with JavaScript and node.js. By these two libraries and node.js, you can have your own authentication, authorization and encryption subsystems to secure your network easily.
+
 
 
 ## LWMQN Server: mqtt-shepherd
