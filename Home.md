@@ -703,7 +703,7 @@ Fired when the qserver receives any published packet from any remote qnode.
 <a name="API_readReq"></a>
 ********************************************
 <br />
-### qnode.readReq(path, callback)
+### .readReq(path, callback)
 Remotely read a target from the qnode. Response will be passed through the second argument of the callback.  
 
 **Arguments:**  
@@ -756,7 +756,7 @@ qnode.readReq('temperature/1/sensorValue').then(function (rsp) {
 <a name="API_writeReq"></a>
 <br />
 ********************************************
-### qnode.writeReq(path, val[, callback])
+### .writeReq(path, val[, callback])
 Remotely write a value to the allocated _Resource_ on a qnode. The response will be passed through the second argument of the callback.  
 
 **Arguments:**  
@@ -807,7 +807,7 @@ qnode.writeReq('digitalOutput/0/appType', 'lightning').then(function (rsp) {
 <a name="API_executeReq"></a>
 <br />
 ********************************************
-### qnode.executeReq(path[, args][, callback])
+### .executeReq(path[, args][, callback])
 Invoke an executable _Resource_ on the remote qnode. An executable _Resource_ is like a remote procedure call.  
 
 **Arguments:**  
@@ -873,7 +873,7 @@ qnode.executeReq('button/0/blink', [ 'falling', 20 ]).then(function (rsp) {
 <a name="API_writeAttrsReq"></a>
 <br />
 ********************************************
-### qnode.writeAttrsReq(path, attrs[, callback])
+### .writeAttrsReq(path, attrs[, callback])
 Configure the report settings of a _Resource_, an _Object Instance_, or an _Object_. This method can also be used to cancel an observation by assigning the `attrs.cancel` to `true`.  
     
 **Note**
@@ -952,7 +952,7 @@ qnode.writeAttrsReq('temperature/0/sensorValue', {
 <a name="API_discoverReq"></a>
 <br />
 ********************************************
-### qnode.discoverReq(path, callback)
+### .discoverReq(path, callback)
 Discover report settings of a _Resource_ or, an _Object Instance_ ,or an _Object_ on the remote qnode.  
 
 **Arguments:**  
@@ -1006,7 +1006,7 @@ qnode.discoverReq('temperature/0/sensorValue').then(function (rsp) {
 <a name="API_observeReq"></a>
 <br />
 ********************************************
-### qnode.observeReq(path[, opt][, callback])
+### .observeReq(path[, opt][, callback])
 Start observing a _Resource_ on the remote qnode. Please listen to event `'ind'` with type of `'devNotify'` to get the reports.  
 
 **Arguments:**  
@@ -1058,7 +1058,7 @@ qnode.observeReq('temperature/0/sensorValue').then(function (rsp) {
 <a name="API_pingReq"></a>
 <br />
 ********************************************
-### qnode.pingReq(callback)
+### .pingReq(callback)
 Ping the remote qnode.  
 
 **Arguments:**  
@@ -1128,7 +1128,7 @@ qnode.maintain().then(function (lastTime) {
 <a name="API_dump"></a>
 <br />
 ********************************************
-### qnode.dump()
+### .dump()
 Synchronously dump qnode record.  
 
 **Arguments:**  
