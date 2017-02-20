@@ -104,13 +104,9 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
 * Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
 
-<a name="APIs"></a>
+<a name="MqttShepherdClass"></a>
 <br />
 ********************************************
-## 5. APIs and Events  
-
-<br />
-
 ## MqttShepherd Class
 Exposed by `require('mqtt-shepherd')`  
   
@@ -712,6 +708,7 @@ Fired when the qserver receives any published packet from any remote qnode.
 3. `packet` (_Object_): the received packet, as defined in [mqtt-packet](https://github.com/mqttjs/mqtt-packet#publish)  
 
 
+<a name="MqttNodeClass"></a>
 <br />
 ********************************************
 ## MqttNode Class
