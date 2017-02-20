@@ -13,7 +13,7 @@
    * [MqttShepherd](#MqttShepherd)
    * [MqttNode](#MqttNode)
 
-**MqttShepherd**
+**[MqttShepherd Class](#MqttShepherdClass)**
 * APIs 
     * [new MqttShepherd()](#API_MqttShepherd)
     * [start()](#API_start)
@@ -33,7 +33,7 @@
     * [ind](#EVT_ind)
     * [message](#EVT_message)
 
-**MqttNode**
+**[MqttNode Class](#MqttNodeClass)**
 * APIs
     * [readReq()](#API_readReq)
     * [writeReq()](#API_writeReq)
