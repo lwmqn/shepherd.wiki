@@ -1,8 +1,15 @@
 ##[[Home]]
 
-**[[1. Overview | Home#Overview]]**  
-**[[2. Installation | Home#Installation]]**  
-**[[3. Usage | Home#Usage]]**  
+1. [Overview](#Overview)  
+2. [Features](#Features)  
+3. [Installation](#Installation)  
+4. [Basic Usage](#Basic)  
+5. [APIs and Events](#APIs)  
+6. [Message Encryption](#Encryption)  
+7. [Auth Policies](#Auth)  
+8. [Status Code](#StatusCode)  
+9. [Debug Messages](#Debug)
+
 **User Docs**
 
 * [[Foo]]
