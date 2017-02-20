@@ -65,10 +65,13 @@ qserver.start(function (err) {      // start the sever
 ## 5. Quick Demo
 Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
 
-## LWMQN Server: mqtt-shepherd
+<a name="Major"></a>
+<br />
+## 6. Major Classes
+
 * This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
 * It is a server-side application framework with functionality of network and devices management, e.g. permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices.  
-* It's easy to allocate and query resources on remote devices with an URI-style *path* in the shape of `'oid/iid/rid'`. In the following example, both of these two requests is to remotely read the sensed value from a temperature sensor on a machine.
+* It's easy to allocate and query [resources](https://github.com/PeterEB/smartobject#1-overview) on remote devices with an URI-style *path* in the shape of `'oid/iid/rid'`. In the following example, both of these two requests is to remotely read the sensed value from a temperature sensor on a machine.
     ```js
     qnode.readReq('temperature/0/sensorValue', function (err, rsp) {
         console.log(rsp); // { status: 205, data: 18 }
@@ -78,10 +81,6 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
         console.log(rsp); // { status: 205, data: 18 }
     });
     ```
-
-**Note**:  
-* IPSO uses **_Object_**, **_Object Instance_** and **_Resource_** to describe the [hierarchical structure](https://github.com/PeterEB/smartobject#1-overview) of resources, where `oid`, `iid`, and `rid` are identifiers of them respectively used to allocate resources on a Client Device.  
-* An IPSO **_Object_** is like a Class, and an **_Object Instance_** is an entity of such Class. For example, when you have many 'temperature' sensors, you have to use an unique `iid` on each Object Instance to distinguish one entity from the other.  
 
 
 
@@ -94,31 +93,6 @@ This moudle provides you with **MqttShepherd** and **MqttNode** classes.
 * **MqttNode** is the class for creating a software endpoint(proxy) at server-side to represent the remote Client Device. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
 * Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
-* **MqttShepherd APIs**
-    * [new MqttShepherd()](#API_MqttShepherd)
-    * [qserver.start()](#API_start)
-    * [qserver.stop()](#API_stop)
-    * [qserver.reset()](#API_reset)
-    * [qserver.permitJoin()](#API_permitJoin)
-    * [qserver.info()](#API_info)
-    * [qserver.list()](#API_list)
-    * [qserver.find()](#API_find)
-    * [qserver.findByMac()](#API_findByMac)
-    * [qserver.remove()](#API_remove)
-    * [qserver.announce()](#API_announce)
-    * Events:
-        * [ready](#EVT_ready), [error](#EVT_error), [permitJoining](#EVT_permit), [ind](#EVT_ind), and [message](#EVT_message)
-
-* **MqttNode APIs**
-    * [qnode.readReq()](#API_readReq)
-    * [qnode.writeReq()](#API_writeReq)
-    * [qnode.executeReq()](#API_executeReq)
-    * [qnode.writeAttrsReq()](#API_writeAttrsReq)
-    * [qnode.discoverReq()](#API_discoverReq)
-    * [qnode.observeReq()](#API_observeReq)
-    * [qnode.pingReq()](#API_pingReq)
-    * [qnode.maintain()](#API_maintain)
-    * [qnode.dump()](#API_dump)
 
 
 <br />
