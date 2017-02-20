@@ -90,7 +90,7 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
 <a name="MqttShepherdClass"></a>
 <br />
 ********************************************
-## MqttShepherd Class
+## 7. MqttShepherd Class
 Exposed by `require('mqtt-shepherd')`  
   
 * This class brings you a LWMQN Server with network managing facilities, i.e., permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices. This document uses `qserver` to denote the instance of this class.
@@ -696,7 +696,7 @@ Fired when the qserver receives any published packet from any remote qnode.
 <a name="MqttNodeClass"></a>
 <br />
 ********************************************
-## MqttNode Class
+## 8. MqttNode Class
 * This class is to create proxy instance for each remote Client Device joined the network. An instance of this class is denoted as `qnode` in this document.  
 * Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
@@ -1223,7 +1223,7 @@ qnode.dump();
 <a name="Encryption"></a>
 <br />
 ********************************************
-## 6. Message Encryption  
+## 9. Message Encryption  
 
 By default, qserver won't encrypt the message. You can override the qserver.encrypt() and qserver.decrypt() methods to implement your own message encryption and decryption. If you did, you should implement the encrypt() and decrypt() methods at your [**remote Client Devices**](https://github.com/lwmqn/mqtt-node) as well.  
 
@@ -1291,7 +1291,7 @@ qserver.decrypt = function (msg, clientId, cb) {
 <a name="Auth"></a>
 <br />
 ********************************************
-## 7. Authentication and Authorization Policies
+## 10. Authentication and Authorization Policies
 
 Override methods within `qserver.authPolicy` to authorize a Client. These methods include `authenticate()`, `authorizePublish()`, and `authorizeSubscribe()`.  
 
@@ -1387,7 +1387,7 @@ Please refer to Mosca Wiki to learn more about [Authentication & Authorization](
 <a name="StatusCode"></a>
 <br />
 ********************************************
-## 8. Status Code  
+## 11. Status Code  
 
 | Status Code               | Description                                                                                                                                                                              |
 |---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -1402,7 +1402,7 @@ Please refer to Mosca Wiki to learn more about [Authentication & Authorization](
 <a name="Debug"></a>
 <br />
 ********************************************
-## 9. Debug Messages
+## 12. Debug Messages
 
 Like many node.js modules do, **mqtt-shepherd** utilizes [debug](https://www.npmjs.com/package/debug) module to print out messages that may help in debugging. The namespaces include `mqtt-shepherd`, `mqtt-shepherd:init`, `mqtt-shepherd:request`, and `mqtt-shepherd:msgHdlr`. The `mqtt-shepherd:request` logs requests that qserver sends to qnodes, and `mqtt-shepherd:msgHdlr` logs the requests that comes from qnodes.  
 
