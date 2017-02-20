@@ -45,13 +45,13 @@
 
 **Advanced Topics**
 
-6. [Message Encryption](#Encryption)  
-7. [Auth Policies](#Auth)  
+    * [Message Encryption](#Encryption)  
+    * [Auth Policies](#Auth)  
 
 **Appendix**
 
-8. [Status Code](#StatusCode)  
-9. [Debug Messages](#Debug)
+    * [Status Code](#StatusCode)  
+    * [Debug Messages](#Debug)
 
   
 **Under the Hood**
