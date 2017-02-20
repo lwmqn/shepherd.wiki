@@ -69,8 +69,7 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
 <br />
 ## 6. Major Classes
 
-* This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
-* It is a server-side application framework with functionality of network and devices management, e.g. permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices.  
+* This module, **mqtt-shepherd**, is an implementation of LWMQN server and application framework that can run on platforms equipped with node.js.
 * It's easy to allocate and query [resources](https://github.com/PeterEB/smartobject#1-overview) on remote devices with an URI-style *path* in the shape of `'oid/iid/rid'`. In the following example, both of these two requests is to remotely read the sensed value from a temperature sensor on a machine.
     ```js
     qnode.readReq('temperature/0/sensorValue', function (err, rsp) {
@@ -81,17 +80,27 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
         console.log(rsp); // { status: 205, data: 18 }
     });
     ```
+* This moudle provides you with **MqttShepherd** and **MqttNode** two major classes.  
 
+<a name="MqttShepherd"></a>
+<br />
+###MqttShepherd Class
+
+* This class brings you a LWMQN Server with network managing facilities, i.e., permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices. This document uses `qserver` to denote the instance of this class.
+* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
+
+<a name="MqttNode"></a>
+<br />
+###MqttNode Class
+
+* This is the class for creating a software endpoint(proxy) at server-side to represent the remote Client Device. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
+* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
 
 <a name="APIs"></a>
 <br />
 ## 5. APIs and Events  
-  
-This moudle provides you with **MqttShepherd** and **MqttNode** classes.  
-* **MqttShepherd** class brings you a LWMQN Server with network managing facilities, i.e., start/stop the server, permit device joining, find a joined node. This document uses `qserver` to denote the instance of this class.
-* **MqttNode** is the class for creating a software endpoint(proxy) at server-side to represent the remote Client Device. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
-* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
+
 
 
 
