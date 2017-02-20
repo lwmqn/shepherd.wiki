@@ -87,29 +87,14 @@ Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a si
     ```
 * This moudle provides you with **MqttShepherd** and **MqttNode** two major classes.  
 
-<a name="MqttShepherd"></a>
-<br />
-********************************************
-###MqttShepherd Class
-
-* This class brings you a LWMQN Server with network managing facilities, i.e., permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices. This document uses `qserver` to denote the instance of this class.
-* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
-
-<a name="MqttNode"></a>
-<br />
-********************************************
-###MqttNode Class
-
-* This is the class for creating a software endpoint(proxy) to represent the remote Client Device at server-side. This document uses `qnode` to denote the instance of this class. You can invoke methods on a `qnode` to operate the remote Client.
-* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
-
-
 <a name="MqttShepherdClass"></a>
 <br />
 ********************************************
 ## MqttShepherd Class
 Exposed by `require('mqtt-shepherd')`  
   
+* This class brings you a LWMQN Server with network managing facilities, i.e., permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices. This document uses `qserver` to denote the instance of this class.
+* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
 <a name="API_MqttShepherd"></a>
 <br />
@@ -712,7 +697,8 @@ Fired when the qserver receives any published packet from any remote qnode.
 <br />
 ********************************************
 ## MqttNode Class
-This class is to create proxy instance for each remote Client Device joined the network. An instance of this class is denoted as `qnode` in this document.  
+* This class is to create proxy instance for each remote Client Device joined the network. An instance of this class is denoted as `qnode` in this document.  
+* Each asynchronous API supports both callback style and promise backed by [q](https://github.com/kriskowal/q) 1.4.x.
 
 <a name="API_readReq"></a>
 ********************************************
