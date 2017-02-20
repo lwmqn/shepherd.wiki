@@ -52,4 +52,4 @@
 
    * [Status Code](#StatusCode)  
    * [Debug Messages](#Debug)
-   * [Under the Hood](#Hood)
+   * [LWMQN Under the Hood](#Hood)
