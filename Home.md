@@ -9,9 +9,6 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 
 ![LWMQN Network](https://raw.githubusercontent.com/lwmqn/documents/master/media/lwmqn_net.png)
 
-###Quick Demo:
-   - Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
-
 <a name="Features"></a>
 <br />
 ## 2. Features
@@ -63,6 +60,10 @@ qserver.start(function (err) {      // start the sever
 // Now qserver is going to automatically tackle most of the network managing things.
 ```
   
+<a name="Demo"></a>
+<br />
+## 5. Quick Demo
+Here is a [**demo webapp**](https://github.com/lwmqn/lwmqn-demo) that shows a simple smart home application built with LWMQN.  
 
 ## LWMQN Server: mqtt-shepherd
 * This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
