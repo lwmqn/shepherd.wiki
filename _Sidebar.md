@@ -2,15 +2,15 @@
 
 **Overview**
 
-1. [What is LWMQN?](#LWMQN)  
-2. [Features](#Features)  
-3. [Installation](#Installation)  
-4. [Basic Usage](#Basic)  
+* [What is LWMQN?](#LWMQN)  
+* [Features](#Features)  
+* [Installation](#Installation)  
+* [Basic Usage](#Basic)  
 
 **Server Class**
 
-5. [MqttShepherd](#MqttShepherd)
-6. [APIs and Events](#APIs)  
+* [MqttShepherd](#MqttShepherd)
+* [APIs and Events](#APIs)  
     * [new MqttShepherd()](#API_MqttShepherd)
     * [start()](#API_start)
     * [stop()](#API_stop)
