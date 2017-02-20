@@ -14,6 +14,7 @@
 **Client Class**
 
 **Advanced Topics**
+
 6. [Message Encryption](#Encryption)  
 7. [Auth Policies](#Auth)  
 
