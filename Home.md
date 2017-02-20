@@ -14,32 +14,13 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 <a name="Features"></a>
 ## 2. Features
 
-* Communication based on MQTT protocol.
-* Based on [Mosca](https://github.com/mcollina/mosca/wiki), an MQTT broker on node.js.
+* Communication based on MQTT protocol and [Mosca](https://github.com/mcollina/mosca/wiki) broker.
+* Embedded persistence ([NeDB](https://github.com/louischatriot/nedb)) and auto-reloads Client Devices at boot-up.
 * Build your IoT network with or without cloud services.
 * LWM2M-like interfaces for Client/Server interaction.
-* Hierarchical data model in Smart-Object-style ([IPSO](http://www.ipso-alliance.org/)), which leads to a comprehensive and consistent way in describing real-world gadgets.
+* Hierarchical Smart Object data model ([IPSO](http://www.ipso-alliance.org/)), which leads to a comprehensive and consistent way in describing real-world gadgets.
 * Easy to query resources on a Client Device with the URI-style path, and everything has been well-organized to ease the pain for you to create RPC interfaces for your webapps, such as RESTful and websocket-based APIs.
-* Embedded persistence ([NeDB](https://github.com/louischatriot/nedb)) and auto-reloading at boot-up for Client Devices.
 * LWMQN Server is your local machine gateway and application runner. But if you like to let your machines go up cloud, why not? It's node.js!
-
-## LWMQN Server: mqtt-shepherd
-* This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
-* It is a server-side application framework with functionality of network and devices management, e.g. permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices.  
-* It's easy to allocate and query resources on remote devices with an URI-style *path* in the shape of `'oid/iid/rid'`. In the following example, both of these two requests is to remotely read the sensed value from a temperature sensor on a machine.
-    ```js
-    qnode.readReq('temperature/0/sensorValue', function (err, rsp) {
-        console.log(rsp); // { status: 205, data: 18 }
-    });
-
-    qnode.readReq('3304/0/5700', function (err, rsp) {
-        console.log(rsp); // { status: 205, data: 18 }
-    });
-    ```
-
-**Note**:  
-* IPSO uses **_Object_**, **_Object Instance_** and **_Resource_** to describe the [hierarchical structure](https://github.com/PeterEB/smartobject#1-overview) of resources, where `oid`, `iid`, and `rid` are identifiers of them respectively used to allocate resources on a Client Device.  
-* An IPSO **_Object_** is like a Class, and an **_Object Instance_** is an entity of such Class. For example, when you have many 'temperature' sensors, you have to use an unique `iid` on each Object Instance to distinguish one entity from the other.  
 
 #### Acronyms and Abbreviations
 * **Server**: LWMQN server
@@ -48,10 +29,6 @@ Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an ope
 * **MqttNode**: Class to create a software endpoint(proxy) of a remote Client Device on the server
 * **qserver**: Instance of MqttShepherd Class 
 * **qnode**: Instance of MqttNode Class  
-
-
-<br />
-
 
 <a name="Installation"></a>
 ## 3. Installation
@@ -81,6 +58,32 @@ qserver.start(function (err) {      // start the sever
 // Now qserver is going to automatically tackle most of the network managing things.
 ```
   
+
+## LWMQN Server: mqtt-shepherd
+* This module, **mqtt-shepherd**, is an implementation of LWMQN server that can run on platforms equipped with node.js.
+* It is a server-side application framework with functionality of network and devices management, e.g. permission of device joining, device authentication, reading resources, writing resources, observing resources, and executing procedures on remote devices.  
+* It's easy to allocate and query resources on remote devices with an URI-style *path* in the shape of `'oid/iid/rid'`. In the following example, both of these two requests is to remotely read the sensed value from a temperature sensor on a machine.
+    ```js
+    qnode.readReq('temperature/0/sensorValue', function (err, rsp) {
+        console.log(rsp); // { status: 205, data: 18 }
+    });
+
+    qnode.readReq('3304/0/5700', function (err, rsp) {
+        console.log(rsp); // { status: 205, data: 18 }
+    });
+    ```
+
+**Note**:  
+* IPSO uses **_Object_**, **_Object Instance_** and **_Resource_** to describe the [hierarchical structure](https://github.com/PeterEB/smartobject#1-overview) of resources, where `oid`, `iid`, and `rid` are identifiers of them respectively used to allocate resources on a Client Device.  
+* An IPSO **_Object_** is like a Class, and an **_Object Instance_** is an entity of such Class. For example, when you have many 'temperature' sensors, you have to use an unique `iid` on each Object Instance to distinguish one entity from the other.  
+
+
+
+<br />
+
+
+
+
 <a name="APIs"></a>
 ## 5. APIs and Events  
   
