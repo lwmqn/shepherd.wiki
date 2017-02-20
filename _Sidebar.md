@@ -10,7 +10,7 @@
 **Server Class**
 
 * [MqttShepherd](#MqttShepherd)
-* [APIs and Events](#APIs)  
+* APIs 
     * [new MqttShepherd()](#API_MqttShepherd)
     * [start()](#API_start)
     * [stop()](#API_stop)
@@ -22,8 +22,25 @@
     * [findByMac()](#API_findByMac)
     * [remove()](#API_remove)
     * [announce()](#API_announce)
+* Events  
+    * [ready](#EVT_ready)
+    * [error](#EVT_error)
+    * [permitJoining](#EVT_permit)
+    * [ind](#EVT_ind)
+    * [message](#EVT_message)
 
 **Client Class**
+* [MqttNode](#MqttNode)
+    * [readReq()](#API_readReq)
+    * [writeReq()](#API_writeReq)
+    * [executeReq()](#API_executeReq)
+    * [writeAttrsReq()](#API_writeAttrsReq)
+    * [discoverReq()](#API_discoverReq)
+    * [observeReq()](#API_observeReq)
+    * [pingReq()](#API_pingReq)
+    * [maintain()](#API_maintain)
+    * [dump()](#API_dump)
+
 
 **Advanced Topics**
 
