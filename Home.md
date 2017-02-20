@@ -1,5 +1,5 @@
-<a name="Overview"></a>
-## 1. Overview
+<a name="LWMQN"></a>
+## 1. What is LWMQN (Lightweight MQTT Machine Network)
 
 Lightweight MQTT machine network ([**LWMQN**](http://lwmqn.github.io)) is an open source project that follows part of [**OMA LWM2M v1.0**](http://technical.openmobilealliance.org/Technical/technical-information/release-program/current-releases/oma-lightweightm2m-v1-0) specification to meet the minimum requirements of machine network management.  
 
