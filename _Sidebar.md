@@ -7,9 +7,12 @@
 * [Installation](#Installation)  
 * [Basic Usage](#Basic)  
 
-**Server Class**
+**Major Classes**
 
-* [MqttShepherd](#MqttShepherd)
+   * [MqttShepherd](#MqttShepherd)
+   * [MqttNode](#MqttNode)
+
+**MqttShepherd**
 * APIs 
     * [new MqttShepherd()](#API_MqttShepherd)
     * [start()](#API_start)
@@ -29,8 +32,8 @@
     * [ind](#EVT_ind)
     * [message](#EVT_message)
 
-**Client Class**
-* [MqttNode](#MqttNode)
+**MqttNode**
+* APIs
     * [readReq()](#API_readReq)
     * [writeReq()](#API_writeReq)
     * [executeReq()](#API_executeReq)
