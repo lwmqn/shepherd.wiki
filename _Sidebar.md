@@ -8,7 +8,7 @@
 * [Basic Usage](#Basic)  
 * [Quick Demo](#Demo)  
 
-**Major Classes**
+**[Major Classes](#Major)**
 
    * [MqttShepherd](#MqttShepherd)
    * [MqttNode](#MqttNode)
