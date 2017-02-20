@@ -6,6 +6,7 @@
 * [Features](#Features)  
 * [Installation](#Installation)  
 * [Basic Usage](#Basic)  
+* [Quick Demo](#Demo)  
 
 **Major Classes**
 
