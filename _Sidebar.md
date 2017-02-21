@@ -24,11 +24,12 @@
     * [remove()](#API_remove)
     * [announce()](#API_announce)
 * Events  
-   * [ready](#EVT_ready)
-   * [error](#EVT_error)
-   * [permitJoining](#EVT_permit)
-   * [ind](#EVT_ind)
-   * [message](#EVT_message)
+   * ['ready'](#EVT_ready)
+   * ['error'](#EVT_error)
+   * '[permitJoinin'g](#EVT_permit)
+   * ['ind'](#EVT_ind)
+     - devIncoming, devLeaving, devUpdate, devNotify, devChange, devStatus
+   * ['message'](#EVT_message)
 
 **[MqttNode Class](#MqttNodeClass)**
 * APIs
