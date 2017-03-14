@@ -1095,6 +1095,50 @@ qnode.pingReq().then(function (rsp) {
 }).done();
 ```
 
+<a name="API_identifyReq"></a>
+<br />
+********************************************
+### .identifyReq(callback)
+Identify the remote qnode.  
+
+**Arguments:**  
+
+1. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` is a response object with a status code to tell the result of identifying.  
+
+    | Property | Type    | Description                                                                                 |
+    |----------|---------|---------------------------------------------------------------------------------------------|
+    |  status  | Number  | [Status code](#StatusCode) of the response. Possible status code is 200, 404, 408, and 500. |
+
+**Returns:**  
+  
+* (_Promise_): promise
+
+**Examples:**  
+    
+```js
+qnode.identifyReq(function (err, rsp) {
+    if (!err)
+        console.log(rsp);   // { status: 200 }, remote qnode enthers identifying mode (maybe blink a LED)
+});
+
+qnode.identifyReq(function (err, rsp) {
+    if (!err)
+        console.log(rsp);   // { status: 408 }, request timeout
+});
+
+qnode.identifyReq(function (err, rsp) {
+    if (!err)
+        console.log(rsp);   // { status: 500 }, qnode doesn't support identifying mode
+});
+
+// promise-style
+qnode.identifyReq().then(function (rsp) {
+    console.log(rsp);       // { status: 200 }
+}).fail(function (err) {
+    console.log(err);
+}).done();
+```
+
 <a name="API_maintain"></a>
 <br />
 ********************************************
