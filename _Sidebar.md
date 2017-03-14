@@ -40,6 +40,7 @@
    * [discoverReq()](#API_discoverReq)
    * [observeReq()](#API_observeReq)
    * [pingReq()](#API_pingReq)
+   * [identifyReq()](#API_identifyReq)
    * [maintain()](#API_maintain)
    * [dump()](#API_dump)
 
