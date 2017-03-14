@@ -39,8 +39,8 @@
    * [writeAttrsReq()](#API_writeAttrsReq)
    * [discoverReq()](#API_discoverReq)
    * [observeReq()](#API_observeReq)
-   * [pingReq()](#API_pingReq)
    * [identifyReq()](#API_identifyReq)
+   * [pingReq()](#API_pingReq)
    * [maintain()](#API_maintain)
    * [dump()](#API_dump)
 
