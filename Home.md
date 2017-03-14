@@ -1055,46 +1055,6 @@ qnode.observeReq('temperature/0/sensorValue').then(function (rsp) {
 }).done();
 ```
 
-<a name="API_pingReq"></a>
-<br />
-********************************************
-### .pingReq(callback)
-Ping the remote qnode.  
-
-**Arguments:**  
-
-1. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` is a response object with a status code to tell the result of pinging. `rsp.data` is the approximate round-trip time in milliseconds.  
-
-    | Property | Type    | Description                                                                      |
-    |----------|---------|----------------------------------------------------------------------------------|
-    |  status  | Number  | [Status code](#StatusCode) of the response. Possible status code is 200 and 408. |
-    |  data    | Number  | Approximate round trip time in milliseconds.                                     |
-
-**Returns:**  
-  
-* (_Promise_): promise
-
-**Examples:**  
-    
-```js
-qnode.pingReq(function (err, rsp) {
-    if (!err)
-        console.log(rsp);   // { status: 200, data: 12 }, round-trip time is 12 ms
-});
-
-qnode.pingReq(function (err, rsp) {
-    if (!err)
-        console.log(rsp);   // { status: 408 }, request timeout
-});
-
-// promise-style
-qnode.pingReq().then(function (rsp) {
-    console.log(rsp);       // { status: 200, data: 12 }, round-trip time is 12 ms
-}).fail(function (err) {
-    console.log(err);
-}).done();
-```
-
 <a name="API_identifyReq"></a>
 <br />
 ********************************************
@@ -1134,6 +1094,46 @@ qnode.identifyReq(function (err, rsp) {
 // promise-style
 qnode.identifyReq().then(function (rsp) {
     console.log(rsp);       // { status: 200 }
+}).fail(function (err) {
+    console.log(err);
+}).done();
+```
+
+<a name="API_pingReq"></a>
+<br />
+********************************************
+### .pingReq(callback)
+Ping the remote qnode.  
+
+**Arguments:**  
+
+1. `callback` (_Function_): `function (err, rsp) { }`. The `rsp` is a response object with a status code to tell the result of pinging. `rsp.data` is the approximate round-trip time in milliseconds.  
+
+    | Property | Type    | Description                                                                      |
+    |----------|---------|----------------------------------------------------------------------------------|
+    |  status  | Number  | [Status code](#StatusCode) of the response. Possible status code is 200 and 408. |
+    |  data    | Number  | Approximate round trip time in milliseconds.                                     |
+
+**Returns:**  
+  
+* (_Promise_): promise
+
+**Examples:**  
+    
+```js
+qnode.pingReq(function (err, rsp) {
+    if (!err)
+        console.log(rsp);   // { status: 200, data: 12 }, round-trip time is 12 ms
+});
+
+qnode.pingReq(function (err, rsp) {
+    if (!err)
+        console.log(rsp);   // { status: 408 }, request timeout
+});
+
+// promise-style
+qnode.pingReq().then(function (rsp) {
+    console.log(rsp);       // { status: 200, data: 12 }, round-trip time is 12 ms
 }).fail(function (err) {
     console.log(err);
 }).done();
