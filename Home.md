@@ -1455,8 +1455,8 @@ Like many node.js modules do, **mqtt-shepherd** utilizes [debug](https://www.npm
 If you like to print the debug messages, run your app.js with the DEBUG environment variable:
 
 ```sh
-$ DEBUG=mqtt-shpeherd* app.js          # use wildcard to print all mqtt-shepherd messages
-$ DEBUG=mqtt-shpeherd:msgHdlr app.js   # if you are only interested in mqtt-shpeherd:msgHdlr messages
+$ DEBUG=mqtt-shpeherd* node app.js          # use wildcard to print all mqtt-shepherd messages
+$ DEBUG=mqtt-shpeherd:msgHdlr node app.js   # if you are only interested in mqtt-shpeherd:msgHdlr messages
 ```
 
 Example:
